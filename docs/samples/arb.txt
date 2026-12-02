@@ -1,0 +1,55 @@
+
+  Arbitrum (ARB)  0x912CE59144191C1204E64559FE8253a0e49E6548
+  chain: Arbitrum One   block: 529505699
+
+  WARN  81/100  tradeable, but the contract can change the rules under you
+
+  What this costs you to exit
+    liquidity            $3.15M  (sum of pool reserves)
+    deepest pool         $1.35M
+    oldest pool          1356.6 days
+    24h flow             15279 buys / 16477 sells
+
+  Can supply or trading be changed under you
+    selectors present    upgradeTo(address), upgradeToAndCall(address,bytes)
+    owner()              0xcf57572261c7c2bcf21ffd220ea7d1a27d40a827
+    paused()             not measured
+
+  Who holds it
+    largest net inflow   0.02% of supply
+    top 10 net inflows   0.07% of supply
+    net of transfers inside the window, not balances
+    scanned window       blocks 529405710-529505709 (100000 blocks, 14050 transfers)
+    wallets seen         460
+
+  Score breakdown
+    depth    ##################..  92%  weight 30%
+    supply   ############........  58%  weight 28%
+    control  #################### 100%  weight 22%
+    age      #################### 100%  weight 12%
+    flow     #########...........  44%  weight 8%
+
+  Why
+    - $3,147,290 of liquidity across 20 pool(s), deepest $1,353,537
+    - an owner address is set (0xcf57572261c7c2bcf21ffd220ea7d1a27d40a827)
+    - upgradeTo is present, so the logic can be replaced
+    - 15279 buys against 16477 sells in the last 24h
+    - a live privilege outranks the average, so the verdict is capped at medium
+
+  What this tool cannot see
+    - transfers older than the scanned window, so a long-dormant whale is invisible
+    - privileged selectors that exist but are gated by a role this run cannot call
+    - off-chain promises: vesting, market-maker agreements, treasury wallets
+
+  Sources
+    - decimals() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - totalSupply() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - symbol() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - name() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - owner() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - GeckoTerminal pools @ 0x912CE59144191C1204E64559FE8253a0e49E6548
+    - eth_getLogs Transfer window 529405710-529505709
+    - eth_getLogs Transfer topic 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef @ 0x912CE59144191C1204E64559FE8253a0e49E6548
+    - GET https://api.geckoterminal.com/api/v2/networks/arbitrum/tokens/0x912CE59144191C1204E64559FE8253a0e49E6548/pools
+    - decimals() selector 0x313ce567, totalSupply() 0x18160ddd
+    checked 2026-12-02T16:28:34.375Z

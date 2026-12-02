@@ -1,0 +1,18 @@
+{
+  "name": "arbguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Five verifiable numbers about any Arbitrum token before you buy it",
+  "type": "module",
+  "bin": {
+    "arbguard": "./src/cli.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "node src/cli.js",
+    "test": "node test/run.js"
+  },
+  "license": "MIT"
+}

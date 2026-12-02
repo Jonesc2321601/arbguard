@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>arbguard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 56px 72px;
+    background: #0c0f14; color: #d7dde5;
+    font: 15px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: -0.5px; color: #f2f5f8; }
+  .lede { margin: 0 0 26px; color: #9aa5b4; font-size: 16px; max-width: 780px; }
+  h2 { margin: 40px 0 12px; font-size: 15px; text-transform: uppercase;
+        letter-spacing: 1.4px; color: #7f8b9b; font-weight: 600; }
+  .kpis { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .kpi { border: 1px solid #1e2530; border-radius: 10px; padding: 12px 16px; min-width: 176px;
+          background: #10151c; }
+  .kpi b { display: block; font-size: 22px; color: #f2f5f8; font-weight: 600; }
+  .kpi span { color: #8b96a5; font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #1a2029; vertical-align: top; }
+  th { color: #7f8b9b; font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.8px; }
+  td code, p code, li code { background: #141a22; padding: 1px 6px; border-radius: 5px; color: #b9c6d6; }
+  .runs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .run { margin: 0; border: 1px solid #1e2530; border-radius: 10px; background: #0f141b; overflow: hidden; }
+  .run figcaption { padding: 10px 12px; border-bottom: 1px solid #1a2029; font-size: 13px;
+                     display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .badge { border: 1px solid; border-radius: 20px; padding: 1px 8px; font-size: 11.5px;
+            font-variant-numeric: tabular-nums; }
+  .note { color: #7f8b9b; }
+  pre { margin: 0; padding: 12px; font: 11.5px/1.5 ui-monospace, Consolas, monospace;
+         color: #a9b6c6; white-space: pre-wrap; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  .foot { margin-top: 44px; padding-top: 16px; border-top: 1px solid #1a2029; color: #6f7a89; font-size: 13px; }
+  .foot a { color: #8fb7e8; }
+  @media (max-width: 980px) { .runs { grid-template-columns: 1fr; } body { padding: 28px 20px 48px; } }
+</style>
+<div class="wrap">
+  <h1>arbguard</h1>
+  <p class="lede">Give it an Arbitrum token address. It answers one question with five numbers:
+  what leaving costs you, whether supply can be minted, whether the rules can be swapped, how old the
+  deepest pool is, and who actually net-bought inside the window it read. Every figure carries the call
+  and the block it came from.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>5</b><span>numbers, each with its block</span></div>
+    <div class="kpi"><b>0</b><span>dependencies</span></div>
+    <div class="kpi"><b>16</b><span>offline assertions</span></div>
+    <div class="kpi"><b>0</b><span>guesses: unread signals print as not measured</span></div>
+  </div>
+
+  <h2>Three runs, from this machine</h2>
+  <ul>
+    <li><b>Arbitrum (ARB)</b> WARN  81/100  tradeable, but the contract can change the rules under you</li>
+<li><b>USD Coin (USDC)</b> WARN  84/100  tradeable, but the contract can change the rules under you</li>
+<li><b>Global Dollar (USDG)</b> OK    93/100  nothing here stops you selling</li>
+  </ul>
+  <div class="runs">
+      <figure class="run">
+        <figcaption>
+          <span class="badge" style="border-color:#e8b64c;color:#e8b64c">WARN 81/100</span>
+          <b>Arbitrum (ARB)</b>
+          <span class="note">a governance token with a live upgrade path</span>
+        </figcaption>
+        <pre>  Arbitrum (ARB)  0x912CE59144191C1204E64559FE8253a0e49E6548
+  chain: Arbitrum One   block: 529505699
+
+  WARN  81/100  tradeable, but the contract can change the rules under you
+
+  What this costs you to exit
+    liquidity            $3.15M  (sum of pool reserves)
+    deepest pool         $1.35M
+    oldest pool          1356.6 days
+    24h flow             15279 buys / 16477 sells
+
+  Can supply or trading be changed under you
+    selectors present    upgradeTo(address), upgradeToAndCall(address,bytes)
+    owner()              0xcf57572261c7c2bcf21ffd220ea7d1a27d40a827
+    paused()             not measured
+
+  Who holds it
+    largest net inflow   0.02% of supply
+    top 10 net inflows   0.07% of supply
+    net of transfers inside the window, not balances
+    scanned window       blocks 529405710-529505709 (100000 blocks, 14050 transfers)
+    wallets seen         460
+
+  Score breakdown
+    depth    ##################..  92%  weight 30%
+    supply   ############........  58%  weight 28%
+    control  #################### 100%  weight 22%
+    age      #################### 100%  weight 12%
+    flow     #########...........  44%  weight 8%
+
+  Why
+    - $3,147,290 of liquidity across 20 pool(s), deepest $1,353,537
+    - an owner address is set (0xcf57572261c7c2bcf21ffd220ea7d1a27d40a827)
+    - upgradeTo is present, so the logic can be replaced
+    - 15279 buys against 16477 sells in the last 24h
+    - a live privilege outranks the average, so the verdict is capped at medium
+
+  What this tool cannot see
+    - transfers older than the scanned window, so a long-dormant whale is invisible
+    - privileged selectors that exist but are gated by a role this run cannot call
+    - off-chain promises: vesting, market-maker agreements, treasury wallets
+
+  Sources
+    - decimals() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - totalSupply() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - symbol() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - name() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - owner() @ 0x912CE59144191C1204E64559FE8253a0e49E6548 block 529505699
+    - GeckoTerminal pools @ 0x912CE59144191C1204E64559FE8253a0e49E6548
+    - eth_getLogs Transfer window 529405710-529505709
+    - eth_getLogs Transfer topic 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef @ 0x912CE59144191C1204E64559FE8253a0e49E6548
+    - GET https://api.geckoterminal.com/api/v2/networks/arbitrum/tokens/0x912CE59144191C1204E64559FE8253a0e49E6548/pools
+    - decimals() selector 0x313ce567, totalSupply() 0x18160ddd
+    checked 2026-12-02T16:28:34.375Z</pre>
+      </figure>
+      <figure class="run">
+        <figcaption>
+          <span class="badge" style="border-color:#e8b64c;color:#e8b64c">WARN 84/100</span>
+          <b>USD Coin (USDC)</b>
+          <span class="note">a bridged stablecoin with an owner behind it</span>
+        </figcaption>
+        <pre>  USD Coin (USDC)  0xaf88d065e77c8cC2239327C5EDb3A432268e5831
+  chain: Arbitrum One   block: 529505810
+
+  WARN  84/100  tradeable, but the contract can change the rules under you
+
+  What this costs you to exit
+    liquidity            $59.52M  (sum of pool reserves)
+    deepest pool         $22.77M
+    oldest pool          1272.8 days
+    24h flow             31787 buys / 31458 sells
+
+  Can supply or trading be changed under you
+    selectors present    upgradeTo(address), upgradeToAndCall(address,bytes)
+    owner()              0xc7a599037fda4ff8029df9a042af6053d061ebc9
+    paused()             false
+
+  Who holds it
+    largest net inflow   0.20% of supply
+    top 10 net inflows   0.46% of supply
+    net of transfers inside the window, not balances
+    scanned window       blocks 529498953-529505827 (6875 blocks, 29321 transfers)
+    wallets seen         3832
+
+  Score breakdown
+    depth    #################### 100%  weight 30%
+    supply   ############........  58%  weight 28%
+    control  #################### 100%  weight 22%
+    age      #################### 100%  weight 12%
+    flow     ##########..........  51%  weight 8%
+
+  Why
+    - $59,521,142 of liquidity across 20 pool(s), deepest $22,772,265
+    - an owner address is set (0xc7a599037fda4ff8029df9a042af6053d061ebc9)
+    - upgradeTo is present, so the logic can be replaced
+    - 31787 buys against 31458 sells in the last 24h
+    - a live privilege outranks the average, so the verdict is capped at medium
+
+  What this tool cannot see
+    - transfers older than the scanned window, so a long-dormant whale is invisible
+    - privileged selectors that exist but are gated by a role this run cannot call
+    - off-chain promises: vesting, market-maker agreements, treasury wallets
+
+  Sources
+    - decimals() @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831 block 529505810
+    - totalSupply() @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831 block 529505810
+    - symbol() @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831 block 529505810
+    - name() @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831 block 529505810
+    - owner() @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831 block 529505810
+    - paused() @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831 block 529505810
+    - GeckoTerminal pools @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831
+    - eth_getLogs Transfer window 529498953-529505827
+    - eth_getLogs Transfer topic 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef @ 0xaf88d065e77c8cC2239327C5EDb3A432268e5831
+    - GET https://api.geckoterminal.com/api/v2/networks/arbitrum/tokens/0xaf88d065e77c8cC2239327C5EDb3A432268e5831/pools
+    - decimals() selector 0x313ce567, totalSupply() 0x18160ddd
+    checked 2026-12-02T16:29:11.100Z</pre>
+      </figure>
+      <figure class="run">
+        <figcaption>
+          <span class="badge" style="border-color:#47c98b;color:#47c98b">OK 93/100</span>
+          <b>Global Dollar (USDG)</b>
+          <span class="note">a token whose pools are hours old</span>
+        </figcaption>
+        <pre>  Global Dollar (USDG)  0x004b506865409877c9fa29bfb1eba929984b9bbc
+  chain: Arbitrum One   block: 529505945
+
+  OK    93/100  nothing here stops you selling
+
+  What this costs you to exit
+    liquidity            $9.24M  (sum of pool reserves)
+    deepest pool         $5.02M
+    oldest pool          80.3 days
+    24h flow             1517 buys / 1491 sells
+
+  Can supply or trading be changed under you
+    selectors present    no privileged selector found in bytecode
+    owner()              0x6c9e821ade9efc1bcda763f9942dd7822d6e86b4
+    paused()             false
+
+  Who holds it
+    largest net inflow   4.35% of supply
+    top 10 net inflows   10.86% of supply
+    net of transfers inside the window, not balances
+    scanned window       blocks 529405958-529505957 (100000 blocks, 1707 transfers)
+    wallets seen         71
+
+  Score breakdown
+    depth    #################### 100%  weight 30%
+    supply   ##################..  88%  weight 28%
+    control  #################### 100%  weight 22%
+    age      #################### 100%  weight 12%
+    flow     ##########..........  51%  weight 8%
+
+  Why
+    - $9,239,776 of liquidity across 20 pool(s), deepest $5,020,418
+    - an owner address is set (0x6c9e821ade9efc1bcda763f9942dd7822d6e86b4)
+    - 1517 buys against 1491 sells in the last 24h
+
+  What this tool cannot see
+    - transfers older than the scanned window, so a long-dormant whale is invisible
+    - privileged selectors that exist but are gated by a role this run cannot call
+    - off-chain promises: vesting, market-maker agreements, treasury wallets
+
+  Sources
+    - decimals() @ 0x004b506865409877c9fa29bfb1eba929984b9bbc block 529505945
+    - totalSupply() @ 0x004b506865409877c9fa29bfb1eba929984b9bbc block 529505945
+    - symbol() @ 0x004b506865409877c9fa29bfb1eba929984b9bbc block 529505945
+    - name() @ 0x004b506865409877c9fa29bfb1eba929984b9bbc block 529505945
+    - owner() @ 0x004b506865409877c9fa29bfb1eba929984b9bbc block 529505945
+    - paused() @ 0x004b506865409877c9fa29bfb1eba929984b9bbc block 529505945
+    - GeckoTerminal pools @ 0x004b506865409877c9fa29bfb1eba929984b9bbc
+    - eth_getLogs Transfer window 529405958-529505957
+    - eth_getLogs Transfer topic 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef @ 0x004b506865409877c9fa29bfb1eba929984b9bbc
+    - GET https://api.geckoterminal.com/api/v2/networks/arbitrum/tokens/0x004b506865409877c9fa29bfb1eba929984b9bbc/pools
+    - decimals() selector 0x313ce567, totalSupply() 0x18160ddd
+    checked 2026-12-02T16:29:35.095Z</pre>
+      </figure></div>
+
+  <h2>Where each number comes from</h2>
+  <table>
+    <tr><th>Number</th><th>Read with</th><th>What it still cannot tell you</th></tr>
+    <tr><td>Liquidity and deepest pool</td>
+        <td><code>api.geckoterminal.com</code> pools for the token, token-level reserve preferred</td>
+        <td>whether that depth is one market maker who can step away</td></tr>
+    <tr><td>Supply control</td>
+        <td><code>eth_getCode</code> selectors, <code>owner()</code>, <code>paused()</code> via <code>eth_call</code></td>
+        <td>whether a selector is gated by a role this run cannot call</td></tr>
+    <tr><td>Flow concentration</td>
+        <td><code>eth_getLogs</code> on <code>Transfer</code>, net inflows inside the scanned window</td>
+        <td>balances and history before the window: a dormant whale is invisible</td></tr>
+    <tr><td>Pool age</td>
+        <td><code>pool_created_at</code> from the same pools payload</td>
+        <td>when the token was first tradeable elsewhere</td></tr>
+    <tr><td>24h order flow</td>
+        <td><code>transactions.h24</code> buys and sells</td>
+        <td>which side is informed money</td></tr>
+  </table>
+
+  <h2>Walkthrough</h2>
+  <video controls preload="metadata" poster="screenshot.png" src="demo.mp4"
+         style="width:100%;max-width:960px;border:1px solid #1e2530;border-radius:10px"></video>
+
+  <h2>Run it</h2>
+  <pre>git clone https://github.com/Jonesc2321601/arbguard
+cd arbguard
+node src/cli.js 0x912CE59144191C1204E64559FE8253a0e49E6548
+node src/cli.js 0x912CE59144191C1204E64559FE8253a0e49E6548 --json
+node src/mcp.js          # the same five tools over stdio MCP
+node test/run.js         # 16 offline assertions</pre>
+
+  <h2>What it refuses to do</h2>
+  <ul>
+    <li>Score a signal it could not read. Unread parts are shown in the breakdown and kept out of the
+        score, then the whole result is scaled by how much was actually measured.</li>
+    <li>Call a token safe because an average came out high. A live mint, pause, blacklist or upgrade path
+        caps the verdict at medium, whatever the liquidity says.</li>
+    <li>Print a holder percentage it did not measure, or call net inflows "holdings".</li>
+    <li>Publish a number without the call, the endpoint and the block behind it.</li>
+  </ul>
+
+  <p class="foot">
+    Data: GeckoTerminal public API for pools, Arbitrum One RPC for the contract reads.
+    Reports are plain text and JSON, so they diff between runs.
+    <a href="https://github.com/Jonesc2321601/arbguard">source</a> ·
+    <a href="https://github.com/Jonesc2321601/arbguard/blob/main/README.md">readme</a>
+  </p>
+</div>
